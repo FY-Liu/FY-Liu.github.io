@@ -41,18 +41,17 @@
     abstract = "Modern LLMs face a major obstacle: each new pre-trained model version requires expensive and repetitive alignment. We propose a method that transfers fine-tuning updates across model versions. The key idea is to extract the *diff vector*, which is the difference in parameters induced by fine-tuning, from a *source* model version and apply it to the base of a different *target* version. We show that transferring diff vectors significantly improves the target base model, often achieving performance comparable to its fine-tuned counterpart. For example, applying the fine-tuning updates from Llama 3.0 8B to Llama 3.1 8B increases accuracy by 46.9{\%} on IFEval and 15.7{\%} on LiveCodeBench without further training, surpassing Llama 3.1 8B Instruct. In multilingual settings, we also observe accuracy gains relative to Llama 3.1 8B Instruct, including 4.7{\%} for Malagasy and 15.5{\%} for Turkish on Global MMLU. Our controlled experiments reveal that fine-tuning transfer works best when source and target models are linearly connected in parameter space. We also show that this transfer provides a stronger and more efficient starting point for subsequent fine-tuning. Finally, we propose an iterative *recycling-then-finetuning* approach for continuous model development, which improves both efficiency and effectiveness. Our findings suggest that fine-tuning transfer is a viable strategy to reduce training costs while maintaining model performance."
 }
 
-@inproceedings{
-rinaldi2026gradientsign,
-abbr={ICLR},
-title={Gradient-Sign Masking for Task Vector Transport Across Pre-Trained Models},
-author={Filippo Rinaldi and Aniello Panariello and Giacomo Salici and Fengyuan Liu and Marco Ciccone and Angelo Porrello and Simone Calderara},
-booktitle={The Fourteenth International Conference on Learning Representations},
-year={2026},
-url={https://openreview.net/forum?id=CQnpxZNMvT},
-code={https://github.com/fillo-rinaldi/GradFix},
-selected={true},
-code={https://github.com/fillo-rinaldi/GradFix},
-abstract={When a new release of a foundation model is published, practitioners typically need to repeat fine-tuning, even if the same task was already tackled in the previous version. A promising alternative is to reuse the parameter changes (i.e., task vectors) that capture how a model adapts to a specific task. However, these vectors often fail to transfer across different pre-trained models because their parameter spaces are misaligned. In this work, we show that successful transfer depends strongly on the gradient-sign structure of the new model. Based on this insight, we propose GradFix, which approximates the ideal sign structure and leverages it to transfer knowledge using only a handful of labeled samples. Notably, this requires no additional fine-tuning: we only compute a few target-model gradients without parameter updates and mask the source task vector accordingly. This yields an update that is locally aligned with the target loss landscape, effectively rebasing the task vector onto the new pre-training. We provide a theoretical guarantee that our method ensures first-order descent. Empirically, we demonstrate significant performance gains on vision and language benchmarks, consistently outperforming naive task vector addition and few-shot fine-tuning. We further show that transporting task vectors improves multi-task and multi-source model merging.}
+@inproceedings{rinaldi2026gradientsign,
+      abbr={ICLR},
+      title={Gradient-Sign Masking for Task Vector Transport Across Pre-Trained Models},
+      author={Filippo Rinaldi and Aniello Panariello and Giacomo Salici and Fengyuan Liu and Marco Ciccone and Angelo Porrello and Simone Calderara},
+      booktitle={The Fourteenth International Conference on Learning Representations},
+      year={2026},
+      url={https://openreview.net/forum?id=CQnpxZNMvT},
+      code={https://github.com/fillo-rinaldi/GradFix},
+      selected={false},
+      code={https://github.com/fillo-rinaldi/GradFix},
+      abstract={When a new release of a foundation model is published, practitioners typically need to repeat fine-tuning, even if the same task was already tackled in the previous version. A promising alternative is to reuse the parameter changes (i.e., task vectors) that capture how a model adapts to a specific task. However, these vectors often fail to transfer across different pre-trained models because their parameter spaces are misaligned. In this work, we show that successful transfer depends strongly on the gradient-sign structure of the new model. Based on this insight, we propose GradFix, which approximates the ideal sign structure and leverages it to transfer knowledge using only a handful of labeled samples. Notably, this requires no additional fine-tuning: we only compute a few target-model gradients without parameter updates and mask the source task vector accordingly. This yields an update that is locally aligned with the target loss landscape, effectively rebasing the task vector onto the new pre-training. We provide a theoretical guarantee that our method ensures first-order descent. Empirically, we demonstrate significant performance gains on vision and language benchmarks, consistently outperforming naive task vector addition and few-shot fine-tuning. We further show that transporting task vectors improves multi-task and multi-source model merging.}
 }
 
 @inproceedings{altıntaş2025toksuitemeasuringimpacttokenizer,
@@ -64,7 +63,7 @@ abstract={When a new release of a foundation model is published, practitioners t
       arxiv={2512.20757},
       archivePrefix={arXiv},
       primaryClass={cs.CL},
-      selected={true},
+      selected={false},
       url={https://arxiv.org/abs/2512.20757},
       website={https://huggingface.co/toksuite},
       code={https://github.com/r-three/Tokenizers},
@@ -86,4 +85,36 @@ abstract={When a new release of a foundation model is published, practitioners t
       website={https://mcgill-nlp.github.io/BRIDGE/},
       code={https://github.com/McGill-NLP/BRIDGE},
       abstract={Evaluating the real-world capabilities of AI systems requires grounding benchmark performance in human-interpretable measures of task difficulty. Existing approaches that rely on direct human task completion time annotations are costly, noisy, and difficult to scale across benchmarks. In this work, we propose BRIDGE, a unified psychometric framework that learns the latent difficulty scale from model responses and anchors it to human task completion time. Using a two-parameter logistic Item Response Theory model, we jointly estimate latent task difficulty and model capability from model performance data across multiple benchmarks. We demonstrate that latent task difficulty varies linearly with the logarithm of human completion time, allowing human task completion time to be inferred for new benchmarks from model performance alone. Leveraging this alignment, we forecast frontier model capabilities in terms of human task length and independently reproduce METR's exponential scaling results, with the 50% solvable task horizon doubling approximately every 6 months.}
+}
+
+@inproceedings{liu2026communicatechangeefficientexpert,
+      abbr={ICLR},
+      title={BRIDGE: Predicting Human Task Completion Time From Model Performance}, 
+      author={Fengyuan Liu and Jay Gala and Siva Reddy and Dzmitry Bahdanau},
+      year={2027},
+      booktitle={The Fifteenth International Conference on Learning Representations},
+      arxiv={2611.22215},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      selected={true},
+      url={https://arxiv.org/abs/2611.22215},
+      website={https://mcgill-nlp.github.io/EchoMoE/},
+      code={https://mcgill-nlp.github.io/EchoMoE/},
+      abstract={Scaling has driven the success of large language models (LLM), with sparse mixture-of-experts (MoE) architectures enabling greater parameter capacity without a proportional increase in computation. At large scales, MoE models rely on expert parallelism to distribute experts across devices. Each MoE layer requires two synchronous collective communication steps during inference: dispatching hidden states to the activated experts and combining the resulting expert outputs. As compute throughput has outpaced interconnect bandwidth, these synchronous collectives have become a major bottleneck to MoE scaling and efficiency. We address this challenge with EchoMoE, a lightweight architecture modification that retrofits existing MoE models, requiring approximately 8,500x fewer training tokens than full pretraining. Motivated by the observation that transformer blocks update the residual stream incrementally, we use a hidden state from an earlier layer as a reference and communicate only the compressed difference between it and the current state, rather than communicating each hidden state in full. EchoMoE periodically refreshes these reference states and transmits only the compressed differences synchronously, reducing the traffic on latency-critical paths without significant computational overhead. EchoMoE reduces inter-node communication volume by 58% and improves throughput by 22.6%, while preserving average performance within 3.8 percentage points across 18 benchmarks. EchoMoE further improves inference throughput by up to 2.38x over bandwidth-constrained Ethernet, paving the way for wide-area distributed inference. EchoMoE also tolerates quantization of the communicated representations without measurable quality loss. We release an efficient implementation for applying EchoMoE to pretrained MoE models, together with an inference integration for vLLM.}
+}
+
+@inproceedings{kerboua2026webarenaproheterogeneousmultimodalreproducible,
+      abbr={NeurIPS},
+      title={WebArena-Pro: A Heterogeneous, Multimodal, Reproducible Benchmark for Web Agents}, 
+      author={Imene Kerboua and Fatemeh Pesaran Zadeh and Xing Han Lù and Weijian Qi and Alexander Miller and Junyi Song and Yunjia Tian and Dongjin Kang and Seyeon Choi and Marzia Nouri and Ewen Gueguen and Matteo Boglioni and Fengyuan Liu and Zeyi Liao and Mengqi Yuan and Yue Li and Alexandre Lacoste and Alexandre Drouin and Spandana Gella and Huan Sun and Gunhee Kim and Siva Reddy},
+      year={2026},
+      booktitle={The Fortieth Annual Conference on Neural Information Processing Systems Evaluations and Datasets Track},
+      arxiv={2611.17955},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      selected={false},
+      url={https://arxiv.org/abs/2611.17955},
+      website={https://webarena-pro.github.io/},
+      code={https://github.com/McGill-NLP/webarena-pro},
+      abstract={Web agents powered by large language and vision-language models are increasingly applied to realistic browser work that spans heterogeneous applications, multimodal content, and stateful workflows. However, existing reproducible web-agent benchmarks cover only a small number of web applications drawn from a few software categories, and restrict modality to text and vision. Live benchmarks broaden site coverage but sacrifice reproducibility, since pages and data drift between runs. Moreover, existing benchmarks do not meaningfully evaluate whether agents can understand and use audio and video content embedded within web tasks. To address these gaps, we introduce WebArena-Pro, a benchmark comprising 300 tasks across 20 self-hosted web applications in six domain categories, spanning distinct interface conventions, workflows, and data models. Across the evaluated agents, the best performance is achieved by both Codex with GPT 6.1 Sol and Claude Code with Claude Opus 5.5 at 62.3%, followed by OpenCode with Kimi 3.1 Pro at 60.7%. The strongest GenericAgent configurations, Gemini 3.1 Pro omni and Gemma4 31B, both achieve 30.3%. Among reproducible, human-curated web agent benchmarks, WebArena-Pro provides the broadest application coverage and the most comprehensive multimodal support to date. The benchmark treats audio and video as core observations alongside text and vision, with dedicated actions for extracting information from each. WebArena-Pro runs each task in isolation and supports reproducible, parallel evaluation. Tasks are authored through a dedicated annotator interface, filtered by LLM-assisted triage, and finally validated by humans before release.}
 }

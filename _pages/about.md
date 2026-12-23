@@ -18,7 +18,8 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---
 
-I am an MSc. student in Computer Science at Mila and McGill University, supervised by [Prof. Siva Reddy](https://sivareddy.in/) and [Prof. Dzmitry Bahdanau](https://rizar.github.io/). The goal of my research is to create efficient, adaptable AI systems that can seamlessly integrate into everyday life, ensuring accessibility and trust for all.
+I am an MSc. student in Computer Science at Mila and McGill University, supervised by [Prof. Siva Reddy](https://sivareddy.in/) and [Prof. Dzmitry Bahdanau](https://rizar.github.io/). 
+The goal of my research is to make more effective use of past, present, and future compute to sustain the scaling and evolution of AI.
 
 Previously, I completed my undergraduate studies in Engineering Science - Machine Intelligence at the University of Toronto. I was also a research intern at Vector Institute and the University of Toronto under the supervision of [Prof. Colin Raffel](https://colinraffel.com/), where I work on large language model (LLM) attribution, modularity, and knowledge transfer.
 
